@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PhishGuard - {% block title %}{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<nav>
+  <a class="brand" href="{{ url_for('index') }}">&#128737; PhishGuard</a>
+  {% if session.uid %}
+    <a href="{{ url_for('scan') }}">Scan</a>
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    {% if session.role == 'admin' %}<a href="{{ url_for('admin') }}">Admin</a>{% endif %}
+    <span>{{ session.username }}</span>
+    <form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="link">Logout</button></form>
+  {% else %}
+    <a href="{{ url_for('login') }}">Login</a><a href="{{ url_for('register') }}">Register</a>
+  {% endif %}
+</nav>
+<main>
+{% for cat, msg in get_flashed_messages(with_categories=true) %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
+{% block content %}{% endblock %}
+</main></body></html>

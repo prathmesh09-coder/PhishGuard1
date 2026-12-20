@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Your dashboard</h1>
+<div class="stats">
+  <div class="card"><b>{{ stats.get('Low Risk',0) }}</b>Low risk</div>
+  <div class="card"><b>{{ stats.get('Medium Risk',0) }}</b>Medium risk</div>
+  <div class="card"><b>{{ stats.get('High Risk',0) }}</b>High risk</div>
+</div><br>
+<div class="card"><h2>Scan history</h2>
+<table><tr><th>Time</th><th>Type</th><th>Input</th><th>Score</th><th>Level</th></tr>
+{% for s in scans %}<tr><td>{{ s.created_at }}</td><td>{{ s.kind }}</td><td>{{ s.input[:60] }}</td><td>{{ s.score }}</td><td><span class="badge {{ s.level.split()[0] }}">{{ s.level }}</span></td></tr>
+{% else %}<tr><td colspan="5">No scans yet.</td></tr>{% endfor %}</table></div>
+{% endblock %}

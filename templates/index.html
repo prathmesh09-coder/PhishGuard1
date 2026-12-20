@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Home{% endblock %}
+{% block content %}
+<div class="card hero">
+  <h1>Think before you click.</h1>
+  <p>PhishGuard analyses suspicious links and emails and tells you <b>why</b> they look dangerous.</p>
+  <a class="btn" href="{{ url_for('scan') }}">Scan a link now</a>
+</div>
+<div class="grid3">
+  <div class="card"><h2>URL Scanner</h2><p>Checks HTTPS, IP hosts, lookalike domains, shorteners and risky TLDs.</p></div>
+  <div class="card"><h2>Email Check</h2><p>Detects urgent scam language and scans every link inside the message.</p></div>
+  <div class="card"><h2>History</h2><p>Every scan is saved to your private dashboard.</p></div>
+</div>
+{% endblock %}

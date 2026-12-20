@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Scan{% endblock %}
+{% block content %}
+<div class="card"><h2>Scan a URL or email</h2>
+<form method="post"><input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+<label>Type</label><select name="kind"><option value="url">URL</option><option value="email">Email text</option></select>
+<label>Paste here</label><textarea name="data" required></textarea>
+<button class="btn">Analyse</button></form></div>
+{% if result %}
+<div class="card"><h2>Result: <span class="badge {{ result.level.split()[0] }}">{{ result.level }}</span> &nbsp; {{ result.score }}/100</h2>
+<progress max="100" value="{{ result.score }}"></progress>
+<h3>Why?</h3><ul>{% for t, w in result.findings %}<li>{{ t }}{% if w %} <b>(+{{ w }})</b>{% endif %}</li>{% endfor %}</ul>
+<p><small>Input: {{ result.input }}</small></p></div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Admin{% endblock %}
+{% block content %}
+<h1>Admin panel</h1>
+<div class="card"><h2>Users</h2><table><tr><th>ID</th><th>Username</th><th>Role</th><th>Joined</th><th>Scans</th></tr>
+{% for u in users %}<tr><td>{{ u.id }}</td><td>{{ u.username }}</td><td>{{ u.role }}</td><td>{{ u.created_at }}</td><td>{{ u.scans }}</td></tr>{% endfor %}</table></div>
+<div class="card"><h2>Recent scans (all users)</h2><table><tr><th>User</th><th>Type</th><th>Input</th><th>Level</th></tr>
+{% for s in recent %}<tr><td>{{ s.username }}</td><td>{{ s.kind }}</td><td>{{ s.input[:50] }}</td><td><span class="badge {{ s.level.split()[0] }}">{{ s.level }}</span></td></tr>{% endfor %}</table></div>
+{% endblock %}
